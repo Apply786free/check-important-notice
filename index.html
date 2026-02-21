@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Required</title>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+        }
+        h2 { color: #333; margin-bottom: 10px; }
+        p { color: #666; margin-bottom: 30px; font-size: 14px; }
+        .g-recaptcha {
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .loader {
+            display: none;
+            margin-top: 20px;
+            color: #007bff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Security Check</h2>
+    <p>Please complete the captcha to access the destination link.</p>
+
+    <div class="g-recaptcha" 
+         data-sitekey="6LdJu2AsAAAAAMIL6i9ild7gEP_0adf-KbQdNRUO" 
+         data-callback="onSuccess"></div>
+
+    <div id="redirect-msg" class="loader">Verifying & Redirecting...</div>
+</div>
+
+<script type="text/javascript">
+    
+    function onSuccess() {
+        // Loading message dikhayen
+        document.getElementById('redirect-msg').style.display = 'block';
+        
+        // 1.5 seconds baad redirect karein (Professional feel ke liye)
+        setTimeout(function() {
+            window.location.href = "https://visti-to-here.vercel.app/";
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>
